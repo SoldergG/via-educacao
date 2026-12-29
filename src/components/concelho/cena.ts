@@ -43,7 +43,7 @@ type Plano = { olho: [number, number, number]; alvo: [number, number, number] };
 
 const PLANOS: Plano[] = [
   { olho: [-5, 6.2, 23], alvo: [0, 4.7, 0] },
-  { olho: [-18.4, 21, 40], alvo: [0.8, 0, 0.3] },
+  { olho: [-19.4, 23.6, 45], alvo: [1.3, 0, 0.3] },
   { olho: [-11.4, 5, 5.6], alvo: [-6.4, 0.35, -2.9] },
   { olho: [4.5, 12, 19.5], alvo: [-0.4, 0, -0.4] },
   { olho: [1.2, 4.4, 9.4], alvo: [-3.4, 0.35, 2.7] },
@@ -59,7 +59,7 @@ const FOCO: Record<number, string[]> = {
 const COM_JANELAS = new Set(["refeitorio", "escola", "aec"]);
 
 /** Recuo da câmara por etapa em ecrãs altos. */
-const RECUO = [1.75, 2.5, 1.6, 1.8, 1.5, 2.3];
+const RECUO = [1.75, 2.22, 1.6, 1.8, 1.5, 2.3];
 /** Desvio lateral do alvo por etapa em ecrãs altos, para centrar o motivo. */
 const DESVIO = [0, -0.6, -0.9, 0, 0, 0];
 
@@ -100,6 +100,8 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
   renderer.toneMapping = NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
+  // As sombras só se recalculam quando alguma peça se mexe.
+  renderer.shadowMap.autoUpdate = false;
 
   const cena = new Scene();
   const neblina = new Fog(FUNDO, 10, 100);
@@ -258,6 +260,7 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
   let retrato = false;
   let montada = false;
   let aperto = 1;
+  let sombras = 2; // quadros ainda por recalcular
 
   function colocar(i: number, montagem: number, cubo: number, s: number) {
     const p = pecas[i];
@@ -307,6 +310,7 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
       malha.setColorAt(i, cor);
     }
     if (!parada) {
+      sombras = 2;
       tamanhos.needsUpdate = true;
       obra.needsUpdate = true;
       malha.instanceMatrix.needsUpdate = true;
@@ -338,6 +342,7 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
         suave((linha - u) / 0.06) * matRota.opacity * suave(u / 0.03) * suave((1 - u) / 0.03);
       v.visible = tam > 0.01;
       if (!v.visible) return;
+      sombras = 2;
       v.scale.setScalar(tam);
       caminho.getPointAt(u, v.position);
       v.position.y = 0.02 + 0.13 * tam;
@@ -374,11 +379,13 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
     camara.lookAt(alvo);
     neblina.near = dist * 1.02;
     neblina.far = dist * (dist < 16 ? 3.4 : 2.6);
+    renderer.shadowMap.needsUpdate = sombras > 0;
+    sombras = Math.max(0, sombras - 1);
     renderer.render(cena, camara);
   }
 
   function redimensionar(largura: number, altura: number, qualidade = 1) {
-    renderer.setPixelRatio(Math.max(1, Math.min(window.devicePixelRatio, movel ? 1.75 : 2) * qualidade));
+    renderer.setPixelRatio(Math.max(0.75, Math.min(window.devicePixelRatio, movel ? 1.75 : 2) * qualidade));
     renderer.setSize(largura, altura, false);
     camara.aspect = largura / altura;
     retrato = largura / altura < 0.95;

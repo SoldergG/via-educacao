@@ -158,6 +158,9 @@ for f in range(1, S.frame_end + 2):
     for i, v in enumerate(veic):
         p, ang = em(i / 3 + voltas * (f - 1) / S.frame_end)
         v.location = p + Vector((0, 0, .13)); v.rotation_euler = (0, 0, ang)
+        # Surge e sai aos poucos nas pontas da rota, para o ciclo não ter um salto.
+        u = (i / 3 + voltas * (f - 1) / S.frame_end) % 1; k = max(0, min(1, min(u, 1 - u) / .035))
+        v.scale = [max(.001, k * k * (3 - 2 * k))] * 3; v.keyframe_insert("scale", frame=f)
         v.keyframe_insert("location", frame=f); v.keyframe_insert("rotation_euler", frame=f)
 
 pr = bpy.context.preferences.addons["cycles"].preferences if "cycles" in bpy.context.preferences.addons else None

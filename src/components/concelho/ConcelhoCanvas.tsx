@@ -53,7 +53,6 @@ export default function ConcelhoCanvas({ alvoId }: { alvoId: string }) {
         const o = limitar(1 - (Math.abs(d) - 0.2) / 0.2);
         el.style.opacity = String(o * o * (3 - 2 * o));
         el.style.transform = calmo.matches ? "" : `translate3d(0, ${(-d * 56).toFixed(2)}px, 0)`;
-        el.style.visibility = o > 0 ? "visible" : "hidden";
       });
     };
 
