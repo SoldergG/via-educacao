@@ -1,4 +1,5 @@
 import {
+  BasicShadowMap,
   BoxGeometry,
   BufferGeometry,
   Color,
@@ -27,6 +28,7 @@ import {
   ShadowMaterial,
   Vector3,
   WebGLRenderer,
+  WebGLRenderTarget,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
@@ -89,6 +91,37 @@ export type Cena = {
   destruir: () => void;
 };
 
+/**
+ * Há aparelhos que não comparam profundidades e devolvem tudo à sombra. Desenha
+ * um plano iluminado sem nada à frente: se sair escuro, as sombras não servem.
+ */
+function sombrasFiaveis(renderer: WebGLRenderer) {
+  const cena = new Scene();
+  const sol = new DirectionalLight("#ffffff", 1);
+  sol.position.set(0, 0, 5);
+  sol.castShadow = true;
+  sol.shadow.mapSize.setScalar(16);
+  const plano = new Mesh(new PlaneGeometry(4, 4), new ShadowMaterial({ opacity: 1 }));
+  plano.receiveShadow = true;
+  cena.add(sol, plano);
+  const camara = new PerspectiveCamera(30, 1, 0.1, 10);
+  camara.position.z = 3;
+  const alvo = new WebGLRenderTarget(4, 4);
+  const pixel = new Uint8Array(4);
+  renderer.shadowMap.needsUpdate = true;
+  renderer.setRenderTarget(alvo);
+  renderer.setClearColor("#000000", 0);
+  renderer.clear();
+  renderer.render(cena, camara);
+  renderer.readRenderTargetPixels(alvo, 2, 2, 1, 1, pixel);
+  renderer.setRenderTarget(null);
+  alvo.dispose();
+  plano.geometry.dispose();
+  plano.material.dispose();
+  sol.dispose();
+  return pixel[3] < 128;
+}
+
 export function criarCena(canvas: HTMLCanvasElement): Cena {
   const movel = matchMedia("(max-width: 1023px), (pointer: coarse)").matches;
   const renderer = new WebGLRenderer({
@@ -102,6 +135,7 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
   renderer.shadowMap.type = PCFShadowMap;
   // As sombras só se recalculam quando alguma peça se mexe.
   renderer.shadowMap.autoUpdate = false;
+  if (!sombrasFiaveis(renderer)) renderer.shadowMap.type = BasicShadowMap;
 
   const cena = new Scene();
   const neblina = new Fog(FUNDO, 10, 100);
