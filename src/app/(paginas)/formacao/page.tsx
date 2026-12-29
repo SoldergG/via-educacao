@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { PedidoForm } from "@/components/landing/PedidoForm";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
   title: "Formação — Via Educação",
-  description: "Regista o teu interesse nas ações de formação da Via Educação.",
+  description: "Registe o seu interesse nas ações de formação da Via Educação.",
 };
 
 export default function FormacaoPage() {
@@ -13,19 +13,19 @@ export default function FormacaoPage() {
     <>
       <PageHeader
         titulo="Formação"
-        intro="Inscreve-te para receberes brevemente o nosso programa de formação."
+        intro="Registe o seu interesse para receber o nosso programa de formação."
       />
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-2xl px-4 sm:px-6">
-          <RevealOnScroll>
+      <section className="py-16 lg:py-24">
+        <div className={pagina}>
+          <div className="max-w-[45rem]">
             <PedidoForm
               tipo="formacao"
-              entidadeLabel="Entidade / Instituição"
+              entidadeLabel="Entidade ou instituição"
               mensagemLabel="Observações"
-              successMessage="Inscrição enviada com sucesso. Entraremos em contacto assim que o programa estiver disponível."
+              successMessage="Inscrição enviada. Entraremos em contacto assim que o programa estiver disponível."
               submitLabel="Registar interesse"
             />
-          </RevealOnScroll>
+          </div>
         </div>
       </section>
     </>

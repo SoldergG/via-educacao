@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { getOutrosServicos } from "@/lib/content/queries";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
   title: "Outros Serviços — Via Educação",
@@ -15,42 +14,43 @@ export default async function OutrosServicosPage() {
 
   return (
     <>
-      <PageHeader titulo="Outros Serviços" />
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto flex max-w-4xl flex-col gap-10 px-4 sm:px-6">
-          {servicos.map((servico, index) => (
-            <RevealOnScroll key={servico.slug} delay={index * 0.08}>
-              <div className="grid grid-cols-1 gap-8 border border-border bg-paper p-8 sm:grid-cols-[1fr_1.4fr]">
-                {servico.imageSrc && (
-                  <div className="relative aspect-[4/3] overflow-hidden border border-border">
-                    <Image
-                      src={servico.imageSrc}
-                      alt={servico.imageAlt}
-                      fill
-                      sizes="(min-width: 1024px) 360px, 90vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                <div>
-                  <h2 className="font-display text-2xl text-ink">{servico.titulo}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{servico.texto}</p>
-                  {servico.pontos.length > 0 && (
-                    <ul className="mt-4 flex flex-col gap-2">
-                      {servico.pontos.map((ponto) => (
-                        <li key={ponto} className="flex items-start gap-2.5 text-sm text-ink-muted">
-                          <CheckCircle size={16} weight="light" className="mt-0.5 shrink-0 text-olive" />
-                          <span>{ponto}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </RevealOnScroll>
-          ))}
-        </div>
-      </section>
+      <PageHeader titulo="Outros serviços" />
+      <div className={pagina}>
+        {servicos.map((servico) => (
+          <section
+            key={servico.slug}
+            className="grid gap-8 border-b border-border py-16 last:border-b-0 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-24"
+          >
+            <div>
+              <h2 className="text-balance text-[1.75rem] font-medium leading-[1.15] sm:text-[2rem]">
+                {servico.titulo}
+              </h2>
+              {servico.imageSrc && (
+                <Image
+                  src={servico.imageSrc}
+                  alt={servico.imageAlt}
+                  width={480}
+                  height={360}
+                  sizes="(min-width: 1024px) 480px, 92vw"
+                  className="mt-8 h-auto max-h-96 w-auto max-w-full object-contain"
+                />
+              )}
+            </div>
+            <div className="max-w-[65ch]">
+              <p className="text-pretty text-lg leading-[1.65]">{servico.texto}</p>
+              {servico.pontos.length > 0 && (
+                <ul className="mt-8 border-t border-border">
+                  {servico.pontos.map((ponto) => (
+                    <li key={ponto} className="text-pretty border-b border-border py-4 text-base leading-snug">
+                      {ponto}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
     </>
   );
 }

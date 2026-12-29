@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { getNoticiaBySlug } from "@/lib/content/queries";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { ligacao, pagina } from "@/components/site/estilos";
 
 export const revalidate = 60;
 
-const URL_PATTERN = /(https?:\/\/[^\s)]+)/g;
+const URL_PATTERN = /(https?:\/\/[^\s)]+)/;
 
 function linkifyParagraph(texto: string, keyPrefix: string) {
   const partes = texto.split(URL_PATTERN);
@@ -19,7 +18,7 @@ function linkifyParagraph(texto: string, keyPrefix: string) {
         href={parte}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-olive underline hover:text-olive-dark"
+        className={`${ligacao} break-words`}
       >
         {parte}
       </a>
@@ -55,39 +54,33 @@ export default async function NoticiaPage({
   const paragrafos = noticia.corpo.split("\n\n").filter(Boolean);
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-      <RevealOnScroll>
-        <Link
-          href="/noticias"
-          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.1em] text-ink-muted hover:text-ink"
-        >
-          <ArrowLeft size={14} weight="light" />
-          Notícias
+    <article className={`${pagina} py-12 lg:py-20`}>
+      <div className="mx-auto max-w-[44rem] [overflow-wrap:anywhere]">
+        <Link href="/noticias" className={ligacao}>
+          Todas as notícias
         </Link>
-
-        <p className="mt-6 text-xs uppercase tracking-[0.1em] text-ink-muted">
-          {noticia.dataNoticia}
-        </p>
-        <h1 className="mt-3 font-display text-3xl text-ink sm:text-4xl">{noticia.titulo}</h1>
+        <h1 className="mt-8 text-balance text-[2rem] font-medium leading-[1.12] tracking-[-0.02em] sm:text-[2.75rem]">
+          {noticia.titulo}
+        </h1>
+        <p className="mt-4 text-base text-ink-muted">{noticia.dataNoticia}</p>
 
         {noticia.imageSrc && (
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden border border-border">
-            <Image
-              src={noticia.imageSrc}
-              alt={noticia.imageAlt ?? noticia.titulo}
-              fill
-              sizes="(min-width: 768px) 720px, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <Image
+            src={noticia.imageSrc}
+            alt={noticia.imageAlt ?? noticia.titulo}
+            width={704}
+            height={470}
+            sizes="(min-width: 768px) 704px, 92vw"
+            className="mt-10 h-auto max-h-[40rem] w-auto max-w-full rounded-lg"
+          />
         )}
 
-        <div className="mt-8 flex flex-col gap-4 text-sm leading-relaxed text-ink">
+        <div className="mt-10 space-y-5 text-pretty text-lg leading-[1.7]">
           {paragrafos.map((paragrafo, i) => (
             <p key={i}>{linkifyParagraph(paragrafo, `p${i}`)}</p>
           ))}
         </div>
-      </RevealOnScroll>
+      </div>
     </article>
   );
 }

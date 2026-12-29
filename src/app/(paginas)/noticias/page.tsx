@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getNoticias } from "@/lib/content/queries";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
   title: "Notícias — Via Educação",
@@ -16,40 +16,38 @@ export default async function NoticiasPage() {
   return (
     <>
       <PageHeader titulo="Notícias" intro="Arquivo de comunicados e novidades da Via Educação." />
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {noticias.map((noticia, index) => (
-              <RevealOnScroll key={noticia.slug} delay={(index % 6) * 0.06}>
-                <Link
-                  href={`/noticias/${noticia.slug}`}
-                  className="group flex h-full flex-col overflow-hidden border border-border bg-paper transition-colors hover:border-olive"
-                >
-                  {noticia.imageSrc && (
-                    <div className="relative aspect-[16/10]">
-                      <Image
-                        src={noticia.imageSrc}
-                        alt={noticia.imageAlt ?? ""}
-                        fill
-                        sizes="(min-width: 1024px) 360px, 90vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="text-xs uppercase tracking-[0.1em] text-ink-muted">
-                      {noticia.dataNoticia}
-                    </p>
-                    <h2 className="mt-2 font-display text-lg text-ink">{noticia.titulo}</h2>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">
-                      {noticia.resumo}
-                    </p>
+      <section className="py-10 lg:py-16">
+        <ul className={pagina}>
+          {noticias.map((noticia) => (
+            <li key={noticia.slug} className="border-b border-border last:border-b-0">
+              <Link
+                href={`/noticias/${noticia.slug}`}
+                className="group grid gap-4 py-8 sm:grid-cols-[1fr_10rem] sm:gap-10 lg:grid-cols-[12rem_1fr_12rem]"
+              >
+                <p className="text-base text-ink-muted sm:col-span-2 lg:col-span-1">{noticia.dataNoticia}</p>
+                <div className="min-w-0 [overflow-wrap:anywhere]">
+                  <h2 className="max-w-[32ch] text-balance text-xl font-medium leading-snug decoration-brand-400 decoration-1 underline-offset-4 transition-colors duration-150 group-hover:text-brand-700 group-hover:underline sm:text-2xl">
+                    {noticia.titulo}
+                  </h2>
+                  <p className="mt-2 line-clamp-3 max-w-[65ch] text-pretty text-base leading-relaxed text-ink-muted">
+                    {noticia.resumo}
+                  </p>
+                </div>
+                {noticia.imageSrc && (
+                  <div className="relative hidden h-28 sm:block">
+                    <Image
+                      src={noticia.imageSrc}
+                      alt=""
+                      fill
+                      sizes="192px"
+                      className="object-contain object-right-top"
+                    />
                   </div>
-                </Link>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

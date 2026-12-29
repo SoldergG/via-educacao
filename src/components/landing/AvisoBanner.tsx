@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { Aviso } from "@/lib/content/types";
-import { RevealOnScroll } from "./RevealOnScroll";
+import { ligacao, pagina } from "@/components/site/estilos";
 
 /**
  * Bloco editável para o "Em destaque" da home — o admin liga/desliga
@@ -11,40 +10,27 @@ export function AvisoBanner({ aviso }: { aviso: Aviso }) {
   if (!aviso.ativo) return null;
 
   return (
-    <section className="pt-4 pb-4">
-      <div className="mx-auto max-w-6xl px-6">
-        <RevealOnScroll>
-          <div className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-brand-200 bg-brand-50 p-6 sm:grid-cols-[auto_1fr_auto] sm:gap-8 sm:p-8">
-            {aviso.imageSrc && (
-              <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-xl border border-border bg-paper sm:h-24 sm:w-40">
-                <Image
-                  src={aviso.imageSrc}
-                  alt={aviso.imageAlt}
-                  fill
-                  sizes="160px"
-                  className="object-cover"
-                />
-              </div>
-            )}
-            <div>
-              <p className="font-display text-xl font-semibold tracking-tight text-ink">
-                {aviso.titulo}
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{aviso.texto}</p>
-            </div>
-            {aviso.linkHref && (
-              <a
-                href={aviso.linkHref}
-                target={aviso.linkHref.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand-700 px-6 text-sm font-medium text-white transition-colors hover:bg-brand-800"
-              >
-                {aviso.linkLabel}
-                <ArrowUpRight size={15} weight="bold" />
-              </a>
-            )}
+    <section aria-label="Em destaque" className="border-b border-border">
+      <div className={`${pagina} flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:gap-8`}>
+        {aviso.imageSrc && (
+          <div className="relative aspect-[8/5] w-40 shrink-0 overflow-hidden rounded-md">
+            <Image src={aviso.imageSrc} alt={aviso.imageAlt} fill sizes="160px" className="object-cover" />
           </div>
-        </RevealOnScroll>
+        )}
+        <div className="flex-1">
+          <h2 className="text-xl font-medium">{aviso.titulo}</h2>
+          <p className="mt-1 max-w-[65ch] text-base leading-relaxed text-ink-muted">{aviso.texto}</p>
+        </div>
+        {aviso.linkHref && (
+          <a
+            href={aviso.linkHref}
+            target={aviso.linkHref.startsWith("http") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className={`${ligacao} shrink-0`}
+          >
+            {aviso.linkLabel}
+          </a>
+        )}
       </div>
     </section>
   );

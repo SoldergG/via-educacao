@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { FileText } from "@phosphor-icons/react/dist/ssr";
 import { getCertificacao } from "@/lib/content/queries";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { ligacao, pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
   title: "Certificações — Via Educação",
@@ -16,33 +15,30 @@ export default async function CertificacoesPage() {
   return (
     <>
       <PageHeader titulo="Certificações" />
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <RevealOnScroll>
-            <p className="text-base leading-relaxed text-ink-muted">{certificacao.texto}</p>
-            <div className="mt-8 flex items-center gap-5 border border-border bg-paper p-6">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-border bg-cream">
-                <Image
-                  src={certificacao.imageSrc}
-                  alt={certificacao.imageAlt}
-                  fill
-                  sizes="80px"
-                  className="object-contain p-2"
-                />
-              </div>
-              {certificacao.pdfUrl && (
-                <a
-                  href={certificacao.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.08em] text-olive hover:text-olive-dark"
-                >
-                  <FileText size={16} weight="light" />
-                  Ver certificado
-                </a>
-              )}
-            </div>
-          </RevealOnScroll>
+      <section className="py-16 lg:py-24">
+        <div className={`${pagina} grid gap-10 md:grid-cols-[14rem_1fr] md:gap-16`}>
+          <div className="relative h-40 w-40 md:h-56 md:w-56">
+            <Image
+              src={certificacao.imageSrc}
+              alt={certificacao.imageAlt}
+              fill
+              sizes="224px"
+              className="object-contain object-left-top"
+            />
+          </div>
+          <div className="max-w-[65ch]">
+            <p className="text-pretty text-lg leading-[1.65]">{certificacao.texto}</p>
+            {certificacao.pdfUrl && (
+              <a
+                href={certificacao.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${ligacao} mt-6 inline-block text-lg`}
+              >
+                Ver certificado (PDF)
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </>

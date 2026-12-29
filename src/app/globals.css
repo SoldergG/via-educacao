@@ -1,5 +1,12 @@
 @import "tailwindcss" source("../");
 
+/* Texto ao lado da maqueta: computador e telemóvel deitado. */
+@custom-variant lado {
+  @media (min-width: 1024px), (min-width: 640px) and (max-height: 500px) {
+    @slot;
+  }
+}
+
 /*
   Sistema visual "consultoria" da Via Educação.
   Paleta monocromática de verdes extraída diretamente do logótipo
@@ -77,4 +84,73 @@ body {
 ::selection {
   background: var(--brand-600);
   color: #ffffff;
+}
+
+/*
+  Site público. Redefine os tokens só dentro de .site, para que o /admin
+  mantenha a paleta e as letras de sempre.
+*/
+.site {
+  --font-sora: var(--font-site);
+  --font-geist-sans: var(--font-site);
+  --bg: #ffffff;
+  --surface: #eff4f1;
+  --ink: #10231c;
+  --ink-muted: #4b5d55;
+  --border: #d9e3de;
+  font-family: var(--font-site), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.site [id] {
+  scroll-margin-top: 72px;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.site .escuro :focus-visible {
+  outline-color: var(--brand-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entrada > * {
+    animation: entrada 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .entrada > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .entrada > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .entrada > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/*
+  A cena 3D desfaz-se do lado do texto. --veu vai de 0 (maqueta inteira à vista)
+  a 1 (planos próximos, com prédios atrás do texto) e é escrito com o scroll.
+*/
+.cena-concelho {
+  mask-image: linear-gradient(to top, rgb(0 0 0 / 0.000) calc(30% + (18%) * 0), rgb(0 0 0 / 0.016) calc(30% + (18%) * 0.125), rgb(0 0 0 / 0.104) calc(30% + (18%) * 0.25), rgb(0 0 0 / 0.275) calc(30% + (18%) * 0.375), rgb(0 0 0 / 0.500) calc(30% + (18%) * 0.5), rgb(0 0 0 / 0.725) calc(30% + (18%) * 0.625), rgb(0 0 0 / 0.896) calc(30% + (18%) * 0.75), rgb(0 0 0 / 0.984) calc(30% + (18%) * 0.875), rgb(0 0 0 / 1.000) calc(30% + (18%) * 1));
+}
+@media (min-width: 1024px), (min-width: 640px) and (max-height: 500px) {
+  .cena-concelho {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.000) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0), rgb(0 0 0 / 0.016) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.125), rgb(0 0 0 / 0.104) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.25), rgb(0 0 0 / 0.275) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.375), rgb(0 0 0 / 0.500) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.5), rgb(0 0 0 / 0.725) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.625), rgb(0 0 0 / 0.896) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.75), rgb(0 0 0 / 0.984) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 0.875), rgb(0 0 0 / 1.000) calc(8% + 20% * var(--veu, 0) + (22% + 10% * var(--veu, 0)) * 1));
+  }
+}
+.cena-concelho[data-parada] {
+  background: url("/media/topo.jpg") right bottom / cover no-repeat;
 }

@@ -29,7 +29,7 @@ export async function submeterPedidoAction(
   const mensagem = String(formData.get("mensagem") ?? "").trim();
 
   if (!nome || !email) {
-    return { error: "Preenche o nome e o email." };
+    return { error: "Preencha o nome e o email." };
   }
 
   const { error } = await supabasePublic.from("viaeducacao_pedidos").insert({
@@ -42,7 +42,7 @@ export async function submeterPedidoAction(
   });
 
   if (error) {
-    return { error: "Não foi possível enviar o pedido. Tenta novamente." };
+    return { error: "Não foi possível enviar o pedido. Tente novamente." };
   }
 
   return { success: true };

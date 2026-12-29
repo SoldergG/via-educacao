@@ -1,9 +1,26 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { FileText } from "@phosphor-icons/react/dist/ssr";
 import { getSeminarios } from "@/lib/content/queries";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { RevealOnScroll } from "@/components/landing/RevealOnScroll";
+import { VideoYoutube } from "@/components/site/VideoYoutube";
+import { ligacao, pagina } from "@/components/site/estilos";
+
+const MEDIA =
+  "https://bvhlvxaoeiiijokdldep.supabase.co/storage/v1/object/public/site-media/viaeducacao";
+
+/** Vídeos públicos no YouTube: um do canal da Via Educação, outro do da Espalha Ideias. */
+const VIDEOS = [
+  {
+    id: "b6FsMtjdb6M",
+    titulo: "Reportagem LIE 2016",
+    imagem: `${MEDIA}/noticias/l-i-e-lisbon-invites-education.jpg`,
+  },
+  {
+    id: "bxfXRUgmF-o",
+    titulo: "Seminário “Escola a tempo inteiro: passado, presente, que futuro?”",
+    imagem: `${MEDIA}/hero/dsc0112.jpg`,
+  },
+];
 
 export const metadata: Metadata = {
   title: "Seminários & Eventos — Via Educação",
@@ -15,54 +32,58 @@ export default async function SeminariosPage() {
 
   return (
     <>
-      <PageHeader titulo="Seminários & Eventos" />
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6">
-            {seminarios.map((seminario, index) => (
-              <RevealOnScroll key={seminario.id} delay={index * 0.08}>
-                <div className="grid grid-cols-1 overflow-hidden border border-border bg-paper sm:grid-cols-[220px_1fr]">
-                  {seminario.imageSrc && (
-                    <div className="relative aspect-[16/10] sm:aspect-auto">
-                      <Image
-                        src={seminario.imageSrc}
-                        alt={seminario.imageAlt}
-                        fill
-                        sizes="220px"
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col justify-center p-6">
-                    {seminario.dataEvento && (
-                      <p className="text-xs uppercase tracking-[0.1em] text-olive">
-                        {seminario.dataEvento}
-                      </p>
-                    )}
-                    <h2 className="mt-1.5 font-display text-xl text-ink">{seminario.titulo}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {seminario.descricao}
-                    </p>
-                    {seminario.pdfUrl && (
-                      <a
-                        href={seminario.pdfUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs uppercase tracking-[0.08em] text-olive hover:text-olive-dark"
-                      >
-                        <FileText size={14} weight="light" />
-                        Ver programa
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </RevealOnScroll>
-            ))}
-            {seminarios.length === 0 && (
-              <p className="text-sm text-ink-muted">Sem eventos publicados de momento.</p>
-            )}
-          </div>
+      <PageHeader
+        titulo="Seminários e eventos"
+        intro="Congressos, seminários e eventos organizados pela Via Educação ou com a nossa participação."
+      />
+      <section aria-label="Vídeos" className="pt-16 lg:pt-24">
+        <div className={`${pagina} grid gap-10 lg:grid-cols-2 lg:gap-8`}>
+          {VIDEOS.map((video) => (
+            <div key={video.id}>
+              <VideoYoutube {...video} />
+              <h2 className="mt-4 max-w-[36ch] text-balance text-xl font-medium leading-snug">{video.titulo}</h2>
+            </div>
+          ))}
         </div>
+      </section>
+      <section aria-label="Eventos" className="py-10 lg:py-16">
+        <ul className={pagina}>
+          {seminarios.map((seminario) => (
+            <li
+              key={seminario.id}
+              className="grid gap-6 border-b border-border py-10 last:border-b-0 md:grid-cols-[1fr_16rem] md:gap-12"
+            >
+              <div className="max-w-[65ch]">
+                {seminario.dataEvento && <p className="text-base text-ink-muted">{seminario.dataEvento}</p>}
+                <h2 className="mt-1 text-balance text-2xl font-medium leading-snug">{seminario.titulo}</h2>
+                <p className="mt-3 text-pretty text-lg leading-[1.6] text-ink-muted">{seminario.descricao}</p>
+                {seminario.pdfUrl && (
+                  <a
+                    href={seminario.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${ligacao} mt-4 inline-block`}
+                  >
+                    Ver programa (PDF)
+                  </a>
+                )}
+              </div>
+              {seminario.imageSrc && (
+                <Image
+                  src={seminario.imageSrc}
+                  alt={seminario.imageAlt}
+                  width={256}
+                  height={192}
+                  sizes="256px"
+                  className="h-auto w-64 rounded-md"
+                />
+              )}
+            </li>
+          ))}
+          {seminarios.length === 0 && (
+            <li className="py-10 text-lg text-ink-muted">Sem eventos publicados de momento.</li>
+          )}
+        </ul>
       </section>
     </>
   );

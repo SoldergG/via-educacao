@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { submeterPedidoAction, type PedidoState } from "@/app/actions/pedido";
+import { botaoPrincipal } from "@/components/site/estilos";
 
-const inputClass =
-  "mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+const campo =
+  "mt-2 block w-full rounded-md border border-ink/45 bg-paper px-3.5 text-base text-ink transition-colors duration-150 hover:border-ink/70";
 
 const initialState: PedidoState = {};
 
@@ -25,17 +26,18 @@ export function PedidoForm({
 }: PedidoFormProps) {
   const action = submeterPedidoAction.bind(null, tipo);
   const [state, formAction, pending] = useActionState(action, initialState);
+  const id = useId();
 
   if (state.success) {
     return (
-      <p className="rounded-2xl border border-brand-200 bg-brand-50 p-6 text-sm text-brand-800">
+      <p role="status" className="rounded-md bg-brand-100 p-5 text-base text-brand-900">
         {successMessage}
       </p>
     );
   }
 
   return (
-    <form action={formAction} className="relative flex flex-col gap-5">
+    <form action={formAction} className="relative grid gap-6 sm:grid-cols-2">
       <input
         type="text"
         name="empresa"
@@ -45,42 +47,49 @@ export function PedidoForm({
         className="pointer-events-none absolute -left-[9999px] top-0 h-0 w-0 opacity-0"
       />
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label className="block text-sm font-medium text-ink">Nome *</label>
-          <input type="text" name="nome" required className={inputClass} />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-ink">Email *</label>
-          <input type="email" name="email" required className={inputClass} />
-        </div>
-      </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label className="block text-sm font-medium text-ink">Telefone</label>
-          <input type="tel" name="telefone" className={inputClass} />
-        </div>
-        {entidadeLabel && (
-          <div>
-            <label className="block text-sm font-medium text-ink">{entidadeLabel}</label>
-            <input type="text" name="entidade" className={inputClass} />
-          </div>
-        )}
+      <div>
+        <label htmlFor={`${id}-nome`} className="text-base font-medium">
+          Nome <span className="font-normal text-ink-muted">(obrigatório)</span>
+        </label>
+        <input id={`${id}-nome`} type="text" name="nome" autoComplete="name" required className={`${campo} h-12`} />
       </div>
       <div>
-        <label className="block text-sm font-medium text-ink">{mensagemLabel}</label>
-        <textarea name="mensagem" rows={5} className={inputClass} />
+        <label htmlFor={`${id}-email`} className="text-base font-medium">
+          Email <span className="font-normal text-ink-muted">(obrigatório)</span>
+        </label>
+        <input id={`${id}-email`} type="email" name="email" autoComplete="email" required className={`${campo} h-12`} />
+      </div>
+      <div className={entidadeLabel ? "" : "sm:col-span-2"}>
+        <label htmlFor={`${id}-telefone`} className="text-base font-medium">
+          Telefone
+        </label>
+        <input id={`${id}-telefone`} type="tel" name="telefone" autoComplete="tel" className={`${campo} h-12`} />
+      </div>
+      {entidadeLabel && (
+        <div>
+          <label htmlFor={`${id}-entidade`} className="text-base font-medium">
+            {entidadeLabel}
+          </label>
+          <input id={`${id}-entidade`} type="text" name="entidade" className={`${campo} h-12`} />
+        </div>
+      )}
+      <div className="sm:col-span-2">
+        <label htmlFor={`${id}-mensagem`} className="text-base font-medium">
+          {mensagemLabel}
+        </label>
+        <textarea id={`${id}-mensagem`} name="mensagem" rows={5} className={`${campo} py-3`} />
       </div>
 
-      {state.error && <p className="text-sm text-brand-700">{state.error}</p>}
-
-      <button
-        type="submit"
-        disabled={pending}
-        className="mt-2 flex h-12 w-fit items-center justify-center rounded-full bg-brand-700 px-8 text-sm font-medium text-white transition-colors hover:bg-brand-800 disabled:opacity-60"
-      >
-        {pending ? "A enviar…" : submitLabel}
-      </button>
+      <div className="sm:col-span-2">
+        {state.error && (
+          <p role="alert" className="mb-4 text-base font-medium text-[#b42318]">
+            {state.error}
+          </p>
+        )}
+        <button type="submit" disabled={pending} className={`${botaoPrincipal} disabled:opacity-60`}>
+          {pending ? "A enviar…" : submitLabel}
+        </button>
+      </div>
     </form>
   );
 }
