@@ -15,7 +15,7 @@ const PRODUTOS = [
     nome: "GCP& - Gestão de Contratação Pública",
     area: "",
     texto:
-      "Gestão de concursos públicos num só sítio: acompanhamento de procedimentos e prazos, preparação de propostas e contacto com as entidades.",
+      "Gestão de contratação pública num só sítio: acompanhamento de procedimentos e prazos, preparação de propostas e contacto com as entidades.",
   },
   {
     id: "ver-mais",
