@@ -14,7 +14,7 @@ export function EeducaDetail({ eeduca, children }: { eeduca: Eeduca; children?: 
   return (
     <>
       <PageHeader titulo={eeduca.titulo} intro={eeduca.resumo} />
-      <nav aria-label="Versões do e@educa®" className="border-b border-border">
+      <nav aria-label="Versões do e-educa" className="border-b border-border">
         <ul className={`${pagina} flex gap-6 sm:gap-8`}>
           {VERSOES.map((v) => (
             <li key={v.slug}>
@@ -58,7 +58,7 @@ export function EeducaDetail({ eeduca, children }: { eeduca: Eeduca; children?: 
       <section className="bg-surface">
         <div className={`${pagina} flex flex-col items-start gap-6 py-14 sm:flex-row sm:items-center sm:justify-between`}>
           <h2 className="max-w-[24ch] text-balance text-[1.75rem] font-medium leading-[1.15]">
-            Fale connosco sobre o e@educa® no seu concelho ou colégio
+            Fale connosco sobre o e-educa no seu concelho ou colégio
           </h2>
           <Link href="/#pedido-contacto" className={`${botaoPrincipal} shrink-0`}>
             Pedido de contacto

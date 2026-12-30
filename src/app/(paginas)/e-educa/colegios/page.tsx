@@ -4,7 +4,7 @@ import { getEeducaBySlug } from "@/lib/content/queries";
 import { EeducaDetail } from "@/components/landing/EeducaDetail";
 
 export const metadata: Metadata = {
-  title: "E@Educa Colégios — Via Educação",
+  title: "e-educa Colégios — Via Educação",
   description: "Gestão escolar e portal para encarregados de educação em colégios privados.",
 };
 

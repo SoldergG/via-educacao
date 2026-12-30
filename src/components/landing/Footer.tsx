@@ -4,7 +4,7 @@ import { pagina } from "@/components/site/estilos";
 
 const GRUPOS = [
   {
-    titulo: "e@educa®",
+    titulo: "e-educa",
     links: [
       { label: "O portal", href: "/e-educa" },
       { label: "Municípios", href: "/e-educa/municipios" },

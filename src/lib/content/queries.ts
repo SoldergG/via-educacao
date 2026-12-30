@@ -1,4 +1,5 @@
 import { supabasePublic } from "@/lib/supabase/public";
+import { comMarca } from "./marca";
 import type {
   Aviso,
   CartasEducativas,
@@ -25,12 +26,13 @@ function assertRow<T>(row: T | null, label: string): T {
 }
 
 export async function getHero(): Promise<Hero> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_hero")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_hero");
   return {
     kicker: row.kicker,
@@ -44,12 +46,13 @@ export async function getHero(): Promise<Hero> {
 }
 
 export async function getAviso(): Promise<Aviso> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_aviso")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_aviso");
   return {
     ativo: row.ativo,
@@ -63,12 +66,13 @@ export async function getAviso(): Promise<Aviso> {
 }
 
 export async function getSobre(): Promise<Sobre> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_sobre")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_sobre");
   return {
     titulo: row.titulo,
@@ -82,11 +86,12 @@ export async function getSobre(): Promise<Sobre> {
 }
 
 export async function getEeduca(): Promise<Eeduca[]> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_eeduca")
     .select("*")
     .order("ordem", { ascending: true });
   if (error) throw error;
+  const data = comMarca(lido);
   return (data ?? []).map((row) => ({
     slug: row.slug as EeducaSlug,
     titulo: row.titulo,
@@ -103,12 +108,13 @@ export async function getEeducaBySlug(slug: EeducaSlug): Promise<Eeduca | null> 
 }
 
 export async function getCartasEducativas(): Promise<CartasEducativas> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_cartas_educativas")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_cartas_educativas");
   return {
     titulo: row.titulo,
@@ -123,11 +129,12 @@ export async function getCartasEducativas(): Promise<CartasEducativas> {
 }
 
 export async function getOutrosServicos(): Promise<OutroServico[]> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_outros_servicos")
     .select("*")
     .order("ordem", { ascending: true });
   if (error) throw error;
+  const data = comMarca(lido);
   return (data ?? []).map((row) => ({
     slug: row.slug as OutroServicoSlug,
     titulo: row.titulo,
@@ -139,12 +146,13 @@ export async function getOutrosServicos(): Promise<OutroServico[]> {
 }
 
 export async function getCertificacao(): Promise<Certificacao> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_certificacao")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_certificacao");
   return {
     texto: row.texto,
@@ -165,12 +173,13 @@ function formatDataEvento(isoDate: string | null): string | null {
 }
 
 export async function getSeminarios(): Promise<Seminario[]> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_seminarios")
     .select("*")
     .eq("publicado", true)
     .order("ordem", { ascending: true });
   if (error) throw error;
+  const data = comMarca(lido);
   return (data ?? []).map((row) => ({
     id: row.id,
     titulo: row.titulo,
@@ -183,12 +192,13 @@ export async function getSeminarios(): Promise<Seminario[]> {
 }
 
 export async function getParcerias(): Promise<Parceria[]> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_parcerias")
     .select("*")
     .eq("publicado", true)
     .order("ordem", { ascending: true });
   if (error) throw error;
+  const data = comMarca(lido);
   return (data ?? []).map((row) => ({
     id: row.id,
     titulo: row.titulo,
@@ -199,12 +209,13 @@ export async function getParcerias(): Promise<Parceria[]> {
 }
 
 export async function getContacto(): Promise<Contacto> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_contacto")
     .select("*")
     .eq("id", 1)
     .single();
   if (error) throw error;
+  const data = comMarca(lido);
   const row = assertRow(data, "viaeducacao_contacto");
   return {
     moradaLinha1: row.morada_linha1,
@@ -229,12 +240,13 @@ function formatDataNoticia(isoDate: string | null): string {
 }
 
 export async function getNoticias(): Promise<NoticiaResumo[]> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_noticias")
     .select("titulo, slug, resumo, data_noticia, image_path, image_alt")
     .eq("publicado", true)
     .order("data_noticia", { ascending: false });
   if (error) throw error;
+  const data = comMarca(lido);
   return (data ?? []).map((row) => ({
     titulo: row.titulo,
     slug: row.slug,
@@ -246,13 +258,14 @@ export async function getNoticias(): Promise<NoticiaResumo[]> {
 }
 
 export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
-  const { data, error } = await supabasePublic
+  const { data: lido, error } = await supabasePublic
     .from("viaeducacao_noticias")
     .select("*")
     .eq("slug", slug)
     .eq("publicado", true)
     .single();
   if (error) return null;
+  const data = comMarca(lido);
   return {
     titulo: data.titulo,
     slug: data.slug,

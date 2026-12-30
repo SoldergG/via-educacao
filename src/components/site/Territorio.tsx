@@ -9,7 +9,7 @@ const ETAPAS = [
   {
     titulo: "Dez módulos, ao ritmo da autarquia",
     texto:
-      "O portal e@educa® divide-se em dez módulos. A autarquia escolhe por onde começa e adota os restantes por fases.",
+      "O portal e-educa divide-se em dez módulos. A autarquia escolhe por onde começa e adota os restantes por fases.",
   },
   {
     titulo: "Um concelho inteiro no mesmo portal",
@@ -40,7 +40,7 @@ export function Territorio() {
   return (
     <section
       id="territorio"
-      aria-label="O que o e@educa® gere num concelho"
+      aria-label="O que o e-educa gere num concelho"
       className="relative h-[620svh] bg-[#e6eeeb] lg:h-[800svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden">

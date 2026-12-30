@@ -6,8 +6,8 @@ import { FilmeEeduca } from "@/components/site/FilmeEeduca";
 import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
-  title: "E@Educa — Via Educação",
-  description: "Portal e@educa®: gestão educativa inovadora para autarquias e colégios.",
+  title: "e-educa — Via Educação",
+  description: "Portal e-educa: gestão educativa inovadora para autarquias e colégios.",
 };
 
 export default async function EeducaGeralPage() {
@@ -15,7 +15,7 @@ export default async function EeducaGeralPage() {
   if (!eeduca) notFound();
   return (
     <EeducaDetail eeduca={eeduca}>
-      <section aria-label="Filme do e@educa®" className="escuro bg-brand-900 py-10 text-white lg:py-16">
+      <section aria-label="Filme do e-educa" className="escuro bg-brand-900 py-10 text-white lg:py-16">
         <div className={pagina}>
           <FilmeEeduca />
         </div>

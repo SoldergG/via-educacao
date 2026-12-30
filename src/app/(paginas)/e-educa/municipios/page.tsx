@@ -4,7 +4,7 @@ import { getEeducaBySlug } from "@/lib/content/queries";
 import { EeducaDetail } from "@/components/landing/EeducaDetail";
 
 export const metadata: Metadata = {
-  title: "E@Educa Municípios — Via Educação",
+  title: "e-educa Municípios — Via Educação",
   description: "Gestão escolar municipal: refeitórios, transportes, AEC, Carta Educativa e mais.",
 };
 

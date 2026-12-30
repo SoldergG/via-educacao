@@ -16,7 +16,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   title: "Via Educação — Gestão Educativa para Autarquias e Colégios",
   description:
-    "Portal e@educa® e serviços de gestão educativa para autarquias e colégios em Portugal, desde 1999. Marca do grupo Espalha Ideias.",
+    "Portal e-educa e serviços de gestão educativa para autarquias e colégios em Portugal, desde 1999. Marca do grupo Espalha Ideias.",
 };
 
 export default function RootLayout({

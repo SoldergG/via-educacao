@@ -4,7 +4,7 @@ import { corpo, pagina, titulo2 } from "@/components/site/estilos";
 
 const SERVICOS = [
   {
-    titulo: "Portal e@educa®",
+    titulo: "Portal e-educa",
     descricao:
       "Plataforma de gestão educativa para autarquias e colégios: refeições, transportes, AEC e comunicação com as famílias.",
     href: "/e-educa",

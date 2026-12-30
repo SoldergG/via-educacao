@@ -3,9 +3,9 @@
 Aplica-se ao site público (`.site`). O `/admin` tem o seu próprio registo e não usa nada disto.
 
 ## Ideia
-O mosaico do logótipo é o território que a empresa ajuda a gerir. Uma maqueta de arquitetura, em blocos brancos mate com os equipamentos escolares a verde, aparece no vídeo de topo, na cena 3D com scroll e no filme do e@educa®. O resto da interface é discreto.
+O mosaico do logótipo é o território que a empresa ajuda a gerir. Uma maqueta de arquitetura, em blocos brancos mate com os equipamentos escolares a verde, aparece no vídeo de topo, na cena 3D com scroll e no filme do e-educa. O resto da interface é discreto.
 
-- Dez quadrados no logótipo, dez módulos no e@educa®.
+- Dez quadrados no logótipo, dez módulos no e-educa.
 - Quatro colunas em escada no logótipo, quatro fases do método (`Processo.tsx`).
 
 ## Cor
