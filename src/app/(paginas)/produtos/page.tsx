@@ -71,7 +71,7 @@ export default function ProdutosPage() {
                 height={1080}
                 poster={`/produtos/videos/${produto.id}.jpg`}
                 aria-label={`Vídeo de apresentação: ${produto.nome}`}
-                className="mt-8 aspect-video h-auto w-full rounded-2xl border border-border"
+                className="mt-6 aspect-video h-auto w-full max-w-sm rounded-xl border border-border"
               >
                 <source src={`/produtos/videos/${produto.id}.mp4`} type="video/mp4" />
               </video>
