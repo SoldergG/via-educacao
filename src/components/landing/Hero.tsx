@@ -6,7 +6,7 @@ export function Hero({ content }: { content: HeroContent }) {
   return (
     <section
       id="top"
-      className="relative flex min-h-[calc(100svh-72px)] flex-col overflow-hidden bg-[#dfe9e1] md:min-h-[max(640px,min(calc(100svh-72px),900px))]"
+      className="relative flex min-h-[calc(100svh-72px)] flex-col overflow-hidden bg-[#dfecdf] md:min-h-[max(640px,min(calc(100svh-72px),900px))]"
     >
       <div className={`${pagina} relative z-10 pt-12 md:pt-[clamp(40px,8vh,88px)]`}>
         <div className="entrada max-w-[41rem]">
