@@ -60,7 +60,22 @@ export default function ProdutosPage() {
                 {produto.area && <p className="mt-2 text-base text-brand-700">{produto.area}</p>}
               </div>
             </div>
-            <p className="max-w-[65ch] text-pretty text-lg leading-[1.65]">{produto.texto}</p>
+            <div>
+              <p className="max-w-[65ch] text-pretty text-lg leading-[1.65]">{produto.texto}</p>
+              {/* Sem som: não há falas a legendar. */}
+              <video
+                controls
+                playsInline
+                preload="none"
+                width={1920}
+                height={1080}
+                poster={`/produtos/videos/${produto.id}.jpg`}
+                aria-label={`Vídeo de apresentação: ${produto.nome}`}
+                className="mt-8 aspect-video h-auto w-full rounded-2xl border border-border"
+              >
+                <source src={`/produtos/videos/${produto.id}.mp4`} type="video/mp4" />
+              </video>
+            </div>
           </li>
         ))}
       </ul>
