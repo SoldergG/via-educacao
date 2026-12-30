@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHeader } from "@/components/landing/PageHeader";
 import { pagina } from "@/components/site/estilos";
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 const PRODUTOS = [
   {
     id: "gcp",
+    logo: "/produtos/gcp.svg",
     nome: "GCP&",
     area: "Concursos públicos",
     texto:
@@ -17,12 +19,14 @@ const PRODUTOS = [
   },
   {
     id: "ver-mais",
+    logo: "/produtos/ver-mais.svg",
     nome: "VER+",
     area: "Equipas em espaços culturais",
     texto: "Planeamento de equipas, com agenda por pessoa, local e dia, escalas de serviço e relatórios.",
   },
   {
     id: "portal-ei",
+    logo: "/produtos/portal-ei.svg",
     nome: "Portal Ei!",
     area: "Recursos humanos",
     texto:
@@ -30,6 +34,7 @@ const PRODUTOS = [
   },
   {
     id: "s-go",
+    logo: "/produtos/s-go.png",
     nome: "S+GO",
     area: "Assistência a banhistas",
     texto:
@@ -48,9 +53,12 @@ export default function ProdutosPage() {
             id={produto.id}
             className="grid scroll-mt-24 gap-4 border-b border-border py-12 last:border-b-0 lg:grid-cols-[5fr_7fr] lg:gap-20 lg:py-16"
           >
-            <div>
-              <h2 className="text-[1.75rem] font-medium leading-[1.15] sm:text-[2rem]">{produto.nome}</h2>
-              <p className="mt-2 text-base text-brand-700">{produto.area}</p>
+            <div className="flex items-center gap-5 lg:self-start">
+              <Image src={produto.logo} alt="" width={72} height={72} className="size-[72px] shrink-0 rounded-2xl" />
+              <div>
+                <h2 className="text-[1.75rem] font-medium leading-[1.15] sm:text-[2rem]">{produto.nome}</h2>
+                <p className="mt-2 text-base text-brand-700">{produto.area}</p>
+              </div>
             </div>
             <p className="max-w-[65ch] text-pretty text-lg leading-[1.65]">{produto.texto}</p>
           </li>
