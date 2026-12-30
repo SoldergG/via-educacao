@@ -9,6 +9,9 @@ const SUBPAGE_HREF: Record<string, string> = {
   municipios: "/e-educa/municipios",
 };
 
+/** O título da secção já diz e@educa®: na lista fica só a versão. */
+const versao = (tituloCompleto: string) => tituloCompleto.replace(/^e@educa®?\s*/i, "") || "O portal";
+
 export function EeducaOverview({ eeduca }: { eeduca: Eeduca[] }) {
   return (
     <section id="eeduca" className="escuro bg-brand-900 py-20 text-white lg:py-32">
@@ -32,7 +35,7 @@ export function EeducaOverview({ eeduca }: { eeduca: Eeduca[] }) {
                 className="group grid gap-2 py-6 lg:grid-cols-[5fr_7fr] lg:gap-20"
               >
                 <h3 className="text-xl font-medium decoration-brand-400 decoration-1 underline-offset-4 group-hover:underline">
-                  {item.titulo}
+                  {versao(item.titulo)}
                 </h3>
                 <p className="max-w-[65ch] text-pretty text-base leading-relaxed text-brand-200">{item.resumo}</p>
               </Link>
