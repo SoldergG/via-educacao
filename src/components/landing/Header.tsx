@@ -24,8 +24,6 @@ const MAIS_LINKS = [
   { label: "Outros serviços", href: "/outros-servicos" },
 ];
 
-const AREA_CLIENTE_HREF = "https://www.cedis.pt/home.asp";
-
 const linkClass =
   "flex h-10 items-center whitespace-nowrap rounded-md px-3 text-[0.9375rem] text-ink-muted transition-colors duration-150 hover:bg-surface hover:text-ink";
 
@@ -111,9 +109,9 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <a href={AREA_CLIENTE_HREF} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            Área de cliente
-          </a>
+          <span className="flex h-10 items-center whitespace-nowrap px-3 text-[0.9375rem] text-ink-muted">
+            Em desenvolvimento
+          </span>
           <Link
             href="/#pedido-contacto"
             className="flex h-10 items-center whitespace-nowrap rounded-md bg-brand-900 px-4 text-[0.9375rem] font-medium text-white transition-colors duration-150 hover:bg-brand-700"
@@ -163,14 +161,7 @@ export function Header() {
                   {link.label}
                 </Link>
               ))}
-              <a
-                href={AREA_CLIENTE_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-11 items-center text-base text-ink-muted"
-              >
-                Área de cliente
-              </a>
+              <span className="flex h-11 items-center text-base text-ink-muted">Em desenvolvimento</span>
             </div>
           </nav>
           <Link
