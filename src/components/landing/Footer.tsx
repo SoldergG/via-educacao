@@ -17,6 +17,7 @@ const GRUPOS = [
     links: [
       { label: "Abordagem", href: "/#abordagem" },
       { label: "Sobre", href: "/#sobre" },
+      { label: "Produtos", href: "/produtos" },
       { label: "Notícias", href: "/noticias" },
       { label: "Certificações", href: "/certificacoes" },
       { label: "Recrutamento", href: "/recrutamento" },

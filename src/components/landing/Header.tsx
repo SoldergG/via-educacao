@@ -10,6 +10,7 @@ const ANCHOR_LINKS = [
   { label: "Serviços", href: "/#servicos" },
   { label: "Abordagem", href: "/#abordagem" },
   { label: "Sobre", href: "/#sobre" },
+  { label: "Produtos", href: "/produtos" },
   { label: "Contactos", href: "/#contactos" },
 ];
 
