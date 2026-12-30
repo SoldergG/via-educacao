@@ -1,5 +1,6 @@
 "use server";
 
+import { avisarPedido } from "@/lib/email/aviso-pedido";
 import { supabasePublic } from "@/lib/supabase/public";
 
 export type PedidoState = { error?: string; success?: boolean };
@@ -32,18 +33,14 @@ export async function submeterPedidoAction(
     return { error: "Preencha o nome e o email." };
   }
 
-  const { error } = await supabasePublic.from("viaeducacao_pedidos").insert({
-    tipo,
-    nome,
-    email,
-    telefone,
-    entidade,
-    mensagem,
-  });
+  const pedido = { tipo, nome, email, telefone, entidade, mensagem };
+  const { error } = await supabasePublic.from("viaeducacao_pedidos").insert(pedido);
 
   if (error) {
     return { error: "Não foi possível enviar o pedido. Tente novamente." };
   }
+
+  await avisarPedido(pedido);
 
   return { success: true };
 }
