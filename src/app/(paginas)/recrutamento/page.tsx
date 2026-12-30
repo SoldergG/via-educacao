@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/landing/PageHeader";
-import { PedidoForm } from "@/components/landing/PedidoForm";
 import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
@@ -13,18 +12,22 @@ export default function RecrutamentoPage() {
     <>
       <PageHeader
         titulo="Recrutamento"
-        intro="Se tem interesse em fazer parte da equipa da Via Educação, envie-nos a sua candidatura. Os dados são confidenciais e de uso apenas interno."
+        intro="Se tem interesse em fazer parte da equipa da Via Educação, candidate-se. Os dados são confidenciais e de uso apenas interno."
       />
       <section className="py-16 lg:py-24">
         <div className={pagina}>
           <div className="max-w-[45rem]">
-            <PedidoForm
-              tipo="recrutamento"
-              entidadeLabel="Área de formação"
-              mensagemLabel="Apresentação (ou ligação para o CV ou LinkedIn)"
-              successMessage="Candidatura enviada. Obrigado pelo interesse, entraremos em contacto se houver uma oportunidade compatível."
-              submitLabel="Enviar candidatura"
-            />
+            <p className="text-pretty text-lg leading-[1.65]">
+              As candidaturas espontâneas são feitas no Portal Ei!, a plataforma de recrutamento do grupo.
+            </p>
+            <a
+              href="https://portalei.espalhaideias.pt/?candidatura=espontanea"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex h-12 items-center rounded-md bg-brand-900 px-6 text-base font-medium text-white transition-colors duration-150 hover:bg-brand-700"
+            >
+              Fazer candidatura espontânea
+            </a>
           </div>
         </div>
       </section>
