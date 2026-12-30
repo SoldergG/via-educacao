@@ -70,6 +70,7 @@ export function Footer({ facebookUrl }: { facebookUrl: string }) {
           >
             Espalha Ideias
           </a>
+          . Site powered by Via Educação.
         </p>
       </div>
     </footer>
