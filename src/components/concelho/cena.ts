@@ -3,20 +3,16 @@ import {
   BoxGeometry,
   BufferGeometry,
   Color,
-  CurvePath,
   DirectionalLight,
   DynamicDrawUsage,
-  Float32BufferAttribute,
   Fog,
   Group,
   HemisphereLight,
   InstancedBufferAttribute,
   InstancedMesh,
-  LineCurve3,
   Material,
   Matrix4,
   Mesh,
-  MeshBasicMaterial,
   MeshStandardMaterial,
   NeutralToneMapping,
   PCFShadowMap,
@@ -35,8 +31,8 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import dados from "./concelho.json";
 import { materialBlocos, materialSombra, RAIO_BASE } from "./materiais";
 
-/** Etapas da história: 0 logótipo, 1 concelho, 2 refeitórios, 3 transportes, 4 AEC, 5 Carta Educativa. */
-export const ETAPAS = 6;
+/** Etapas da história: 0 logótipo, 1 concelho, 2 AEC, 3 Carta Educativa. */
+export const ETAPAS = 4;
 
 /** Cor da página atrás da cena; a neblina ao longe desfaz-se nela. */
 export const FUNDO = "#e6eeeb";
@@ -46,24 +42,20 @@ type Plano = { olho: [number, number, number]; alvo: [number, number, number] };
 const PLANOS: Plano[] = [
   { olho: [-5, 6.2, 23], alvo: [0, 4.7, 0] },
   { olho: [-19.4, 23.6, 45], alvo: [1.3, 0, 0.3] },
-  { olho: [-11.4, 5, 5.6], alvo: [-6.4, 0.35, -2.9] },
-  { olho: [4.5, 12, 19.5], alvo: [-0.4, 0, -0.4] },
   { olho: [1.2, 4.4, 9.4], alvo: [-3.4, 0.35, 2.7] },
   { olho: [0, 48, 10], alvo: [0, 0, 0] },
 ];
 
 const FOCO: Record<number, string[]> = {
-  2: ["refeitorio", "escola"],
+  2: ["aec"],
   3: ["escola"],
-  4: ["aec"],
-  5: ["escola"],
 };
 const COM_JANELAS = new Set(["refeitorio", "escola", "aec"]);
 
 /** Recuo da câmara por etapa em ecrãs altos. */
-const RECUO = [1.75, 2.22, 1.6, 1.8, 1.5, 2.3];
+const RECUO = [1.75, 2.22, 1.5, 2.3];
 /** Desvio lateral do alvo por etapa em ecrãs altos, para centrar o motivo. */
-const DESVIO = [0, -0.6, -0.9, 0, 0, 0];
+const DESVIO = [0, -0.6, 0, 0];
 
 const PALIDO = new Color("#f3f8f5");
 const CORES_ZONA = ["#73baa8", "#c3e0d7", "#24a58c"];
@@ -81,7 +73,7 @@ const pousar = (v: number) => 1 - Math.pow(1 - limitar(v), 4);
 export const AO_LADO = "(min-width: 1024px), (min-width: 640px) and (max-height: 500px)";
 
 /** Quanto cada etapa cede ao espaço disponível: 1 mostra a maqueta inteira, 0 é um plano próximo. */
-const INTEIRA = [0.6, 1, 0, 0.25, 0, 1];
+const INTEIRA = [0.6, 1, 0, 1];
 
 export type Cena = {
   /** `etapa` é contínua, de 0 a ETAPAS - 1; `px`/`py` são o ponteiro, de -1 a 1. */
@@ -243,41 +235,6 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
   mesa.receiveShadow = true;
   cena.add(mesa);
 
-  // Rota do transporte escolar: fita desenhada ao longo das ruas
-  const pontos = dados.rota.map(([x, z]) => new Vector3(x, 0.012, z));
-  const caminho = new CurvePath<Vector3>();
-  for (let i = 1; i < pontos.length; i++) caminho.add(new LineCurve3(pontos[i - 1], pontos[i]));
-  const PASSOS = 900;
-  const vertices: number[] = [];
-  const indices: number[] = [];
-  const lado = new Vector3();
-  for (let i = 0; i <= PASSOS; i++) {
-    const u = i / PASSOS;
-    const p = caminho.getPointAt(u);
-    const t = caminho.getTangentAt(u);
-    lado.set(-t.z, 0, t.x).multiplyScalar(0.065);
-    vertices.push(p.x + lado.x, p.y, p.z + lado.z, p.x - lado.x, p.y, p.z - lado.z);
-    if (i < PASSOS) {
-      const a = i * 2;
-      indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
-    }
-  }
-  const geoRota = guardar(new BufferGeometry());
-  geoRota.setAttribute("position", new Float32BufferAttribute(vertices, 3));
-  geoRota.setIndex(indices);
-  const matRota = guardar(new MeshBasicMaterial({ color: "#00a37b", side: 2, transparent: true }));
-  const rota = new Mesh(geoRota, matRota);
-  cena.add(rota);
-
-  const geoVeiculo = guardar(new RoundedBoxGeometry(0.62, 0.26, 0.24, 3, 0.05));
-  const matVeiculo = guardar(new MeshStandardMaterial({ color: "#0b3b2e", roughness: 0.3 }));
-  const veiculos = [0, 1, 2].map(() => {
-    const v = new Mesh(geoVeiculo, matVeiculo);
-    v.castShadow = true;
-    cena.add(v);
-    return v;
-  });
-
   const matriz = new Matrix4();
   const rotacao = new Quaternion();
   const vertical = new Vector3(0, 1, 0);
@@ -289,8 +246,6 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
   const dirA = new Vector3();
   const dirB = new Vector3();
   const direita = new Vector3();
-  const tmp = new Vector3();
-  const tmpB = new Vector3();
   let retrato = false;
   let montada = false;
   let aperto = 1;
@@ -362,29 +317,8 @@ export function criarCena(canvas: HTMLCanvasElement): Cena {
     matMesa.opacity = 0.2 * suave((etapa - 0.3) / 0.35);
     mesa.visible = matMesa.opacity > 0.002;
 
-    const zonas = suave((etapa - 4.3) / 0.6);
+    const zonas = suave((etapa - 2.3) / 0.6);
     matZonas.forEach((m, i) => m.color.copy(corQuarteirao).lerp(corZona[i], zonas));
-
-    const linha = suave((etapa - 2.15) / 0.95);
-    matRota.opacity = 1 - suave((etapa - 3.35) / 0.45);
-    rota.visible = linha > 0.002 && matRota.opacity > 0.002;
-    geoRota.setDrawRange(0, Math.floor(PASSOS * linha) * 6);
-    veiculos.forEach((v, i) => {
-      const u = (s * 0.014 + i / 3) % 1;
-      // crescem e encolhem nas pontas, sem aparecer de repente
-      const tam =
-        suave((linha - u) / 0.06) * matRota.opacity * suave(u / 0.03) * suave((1 - u) / 0.03);
-      v.visible = tam > 0.01;
-      if (!v.visible) return;
-      sombras = 2;
-      v.scale.setScalar(tam);
-      caminho.getPointAt(u, v.position);
-      v.position.y = 0.02 + 0.13 * tam;
-      // vira a esquina ao longo do próprio comprimento
-      caminho.getPointAt(Math.max(0, u - 0.004), tmp);
-      caminho.getPointAt(Math.min(1, u + 0.004), tmpB).sub(tmp);
-      v.rotation.y = -Math.atan2(tmpB.z, tmpB.x);
-    });
 
     // Câmara: direção, distância e alvo à parte. A distância é geométrica, para
     // o zoom ter sempre a mesma velocidade aparente.

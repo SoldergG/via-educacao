@@ -16,14 +16,6 @@ const ETAPAS = [
       "Cartas educativas e projetos educativos municipais assentes em diagnóstico e dados do território.",
   },
   {
-    titulo: "Refeitórios, escola a escola",
-    texto: "A alimentação escolar faz parte do planeamento: onde há refeitório e quantos alunos serve.",
-  },
-  {
-    titulo: "Transportes escolares",
-    texto: "Das distâncias entre a casa e a escola às rotas que o município precisa de assegurar.",
-  },
-  {
     titulo: "AEC e consultoria",
     texto:
       "Apoio na gestão das atividades de enriquecimento curricular e outros serviços de consultoria à medida.",
@@ -39,7 +31,7 @@ export function Territorio() {
     <section
       id="territorio"
       aria-label="A gestão educativa num concelho"
-      className="relative h-[620svh] bg-[#e6eeeb] lg:h-[800svh]"
+      className="relative h-[420svh] bg-[#e6eeeb] lg:h-[540svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <ConcelhoCanvas alvoId="territorio" />

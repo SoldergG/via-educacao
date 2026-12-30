@@ -95,7 +95,7 @@ export default function ConcelhoCanvas({ alvoId }: { alvoId: string }) {
       mostrarTextos(etapa);
       if (compilada) cena?.desenhar(etapa, calmo.matches ? 0 : agora / 1000, rx, ry);
 
-      const novoVeu = Math.round(limitar((etapa - 1.15) / 0.5) * limitar((4.75 - etapa) / 0.5) * 100) / 100;
+      const novoVeu = Math.round(limitar((etapa - 1.15) / 0.5) * limitar((2.75 - etapa) / 0.5) * 100) / 100;
       if (novoVeu !== veu) canvas.style.setProperty("--veu", String((veu = novoVeu)));
 
       medidos++;
