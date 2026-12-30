@@ -28,17 +28,6 @@ export type Sobre = {
   imageAlt: string;
 };
 
-export type EeducaSlug = "geral" | "colegios" | "municipios";
-
-export type Eeduca = {
-  slug: EeducaSlug;
-  titulo: string;
-  resumo: string;
-  pontos: string[];
-  imageSrc: string;
-  imageAlt: string;
-};
-
 export type CartasEducativas = {
   titulo: string;
   texto: string;
@@ -114,7 +103,6 @@ export type SiteContent = {
   hero: Hero;
   aviso: Aviso;
   sobre: Sobre;
-  eeduca: Eeduca[];
   parcerias: Parceria[];
   contacto: Contacto;
 };

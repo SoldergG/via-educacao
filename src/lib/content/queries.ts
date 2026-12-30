@@ -5,8 +5,6 @@ import type {
   CartasEducativas,
   Certificacao,
   Contacto,
-  Eeduca,
-  EeducaSlug,
   Hero,
   Noticia,
   NoticiaResumo,
@@ -83,28 +81,6 @@ export async function getSobre(): Promise<Sobre> {
     imageSrc: row.image_path,
     imageAlt: row.image_alt,
   };
-}
-
-export async function getEeduca(): Promise<Eeduca[]> {
-  const { data: lido, error } = await supabasePublic
-    .from("viaeducacao_eeduca")
-    .select("*")
-    .order("ordem", { ascending: true });
-  if (error) throw error;
-  const data = comMarca(lido);
-  return (data ?? []).map((row) => ({
-    slug: row.slug as EeducaSlug,
-    titulo: row.titulo,
-    resumo: row.resumo,
-    pontos: row.pontos ?? [],
-    imageSrc: row.image_path,
-    imageAlt: row.image_alt,
-  }));
-}
-
-export async function getEeducaBySlug(slug: EeducaSlug): Promise<Eeduca | null> {
-  const all = await getEeduca();
-  return all.find((e) => e.slug === slug) ?? null;
 }
 
 export async function getCartasEducativas(): Promise<CartasEducativas> {
@@ -288,14 +264,13 @@ export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
-  const [hero, aviso, sobre, eeduca, parcerias, contacto] = await Promise.all([
+  const [hero, aviso, sobre, parcerias, contacto] = await Promise.all([
     getHero(),
     getAviso(),
     getSobre(),
-    getEeduca(),
     getParcerias(),
     getContacto(),
   ]);
 
-  return { hero, aviso, sobre, eeduca, parcerias, contacto };
+  return { hero, aviso, sobre, parcerias, contacto };
 }

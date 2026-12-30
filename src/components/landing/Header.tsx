@@ -9,7 +9,6 @@ import { Wordmark } from "./LogoMark";
 const ANCHOR_LINKS = [
   { label: "Serviços", href: "/#servicos" },
   { label: "Abordagem", href: "/#abordagem" },
-  { label: "e-educa", href: "/#eeduca" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Contactos", href: "/#contactos" },
 ];

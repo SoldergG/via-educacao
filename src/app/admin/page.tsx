@@ -5,7 +5,6 @@ import { AdminShell } from "@/components/admin/AdminShell";
 const SECTIONS = [
   { label: "Hero & Aviso", href: "/admin/hero-aviso", description: "Texto de destaque e banner opcional na home" },
   { label: "A Via Educação", href: "/admin/sobre", description: "Texto institucional e estatísticas" },
-  { label: "E@Educa", href: "/admin/eeduca", description: "Geral, Colégios e Municípios" },
   { label: "Cartas Educativas", href: "/admin/cartas-educativas", description: "Carta Educativa 2ª Geração e Projeto Educativo Municipal" },
   { label: "Outros Serviços", href: "/admin/outros-servicos", description: "Livro \"A minha escola…\" e consultoria AEC" },
   { label: "Certificações", href: "/admin/certificacao", description: "Certificação PME" },

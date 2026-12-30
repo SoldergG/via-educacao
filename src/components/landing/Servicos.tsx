@@ -4,12 +4,6 @@ import { corpo, pagina, titulo2 } from "@/components/site/estilos";
 
 const SERVICOS = [
   {
-    titulo: "Portal e-educa",
-    descricao:
-      "Plataforma de gestão educativa para autarquias e colégios: refeições, transportes, AEC e comunicação com as famílias.",
-    href: "/e-educa",
-  },
-  {
     titulo: "Cartas Educativas e PEM",
     descricao:
       "Elaboração e revisão de cartas educativas e projetos educativos municipais, com base em diagnóstico e dados do território.",

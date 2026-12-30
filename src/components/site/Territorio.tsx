@@ -7,32 +7,30 @@ const ConcelhoCanvas = dynamic(() => import("@/components/concelho/ConcelhoCanva
 /** Uma por etapa da cena, pela mesma ordem (ver cena.ts). */
 const ETAPAS = [
   {
-    titulo: "Dez módulos, ao ritmo da autarquia",
+    titulo: "A educação de um concelho, por inteiro",
+    texto: "Trabalhamos com autarquias, colégios e agrupamentos na gestão da educação.",
+  },
+  {
+    titulo: "Diagnóstico antes de decidir",
     texto:
-      "O portal e-educa divide-se em dez módulos. A autarquia escolhe por onde começa e adota os restantes por fases.",
+      "Cartas educativas e projetos educativos municipais assentes em diagnóstico e dados do território.",
   },
   {
-    titulo: "Um concelho inteiro no mesmo portal",
+    titulo: "Refeitórios, escola a escola",
+    texto: "A alimentação escolar faz parte do planeamento: onde há refeitório e quantos alunos serve.",
+  },
+  {
+    titulo: "Transportes escolares",
+    texto: "Das distâncias entre a casa e a escola às rotas que o município precisa de assegurar.",
+  },
+  {
+    titulo: "AEC e consultoria",
     texto:
-      "Já implementado em 16 concelhos, abrange cerca de 20.000 crianças em cerca de 350 escolas EB1 e jardins de infância.",
+      "Apoio na gestão das atividades de enriquecimento curricular e outros serviços de consultoria à medida.",
   },
   {
-    titulo: "Refeitórios, por escola e por aluno",
-    texto:
-      "Gestão de cada refeitório pelo município. Os encarregados de educação marcam refeições e consultam ementas.",
-  },
-  {
-    titulo: "Transportes escolares, da rota ao orçamento",
-    texto: "Gestão de rotas, orçamento e relatórios financeiros do transporte escolar.",
-  },
-  {
-    titulo: "AEC e prolongamento de horário",
-    texto: "Candidaturas online, faltas, sumários e avaliações das AEC, com a gestão do prolongamento de horário.",
-  },
-  {
-    titulo: "Monitorização da Carta Educativa",
-    texto:
-      "O portal acompanha a Carta Educativa do município, que a Via Educação também elabora e revê.",
+    titulo: "Carta Educativa de 2.ª geração",
+    texto: "Elaboração e revisão da Carta Educativa do município.",
   },
 ];
 
@@ -40,7 +38,7 @@ export function Territorio() {
   return (
     <section
       id="territorio"
-      aria-label="O que o e-educa gere num concelho"
+      aria-label="A gestão educativa num concelho"
       className="relative h-[620svh] bg-[#e6eeeb] lg:h-[800svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden">

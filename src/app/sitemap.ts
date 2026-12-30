@@ -7,9 +7,6 @@ export const revalidate = 60;
 /** Páginas fixas do site público. Uma página nova tem de ser junta aqui. */
 const PAGINAS = [
   "",
-  "/e-educa",
-  "/e-educa/municipios",
-  "/e-educa/colegios",
   "/cartas-educativas",
   "/certificacoes",
   "/formacao",

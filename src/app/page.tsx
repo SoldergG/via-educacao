@@ -8,7 +8,6 @@ import { AvisoBanner } from "@/components/landing/AvisoBanner";
 import { Servicos } from "@/components/landing/Servicos";
 import { Processo } from "@/components/landing/Processo";
 import { Sobre } from "@/components/landing/Sobre";
-import { EeducaOverview } from "@/components/landing/EeducaOverview";
 import { Parcerias } from "@/components/landing/Parcerias";
 import { Contacto } from "@/components/landing/Contacto";
 
@@ -18,7 +17,7 @@ export const revalidate = 60;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
-  const { hero, aviso, eeduca, sobre, parcerias, contacto } = await getSiteContent();
+  const { hero, aviso, sobre, parcerias, contacto } = await getSiteContent();
 
   // A fotografia do topo, editável no admin, aparece nos serviços. Se for a
   // mesma da secção "Sobre", mostra-se só uma vez.
@@ -32,7 +31,6 @@ export default async function Home() {
       <Territorio />
       <Servicos imagem={imagem} />
       <Processo />
-      <EeducaOverview eeduca={eeduca} />
       <Sobre content={sobre} />
       <Parcerias parcerias={parcerias} />
       <Contacto content={contacto} />

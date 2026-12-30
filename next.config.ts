@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // Endereços do portal que saiu do site: vão para a página inicial.
+  async redirects() {
+    return [
+      { source: "/e-educa/:path*", destination: "/", permanent: false },
+      { source: "/admin/eeduca", destination: "/admin", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {
