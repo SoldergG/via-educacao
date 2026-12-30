@@ -12,8 +12,8 @@ const PRODUTOS = [
   {
     id: "gcp",
     logo: "/produtos/gcp.svg",
-    nome: "GCP&",
-    area: "Concursos públicos",
+    nome: "GCP& - Gestão de Contratação Pública",
+    area: "",
     texto:
       "Gestão de concursos públicos num só sítio: acompanhamento de procedimentos e prazos, preparação de propostas e contacto com as entidades.",
   },
@@ -57,7 +57,7 @@ export default function ProdutosPage() {
               <Image src={produto.logo} alt="" width={72} height={72} className="size-[72px] shrink-0 rounded-2xl" />
               <div>
                 <h2 className="text-[1.75rem] font-medium leading-[1.15] sm:text-[2rem]">{produto.nome}</h2>
-                <p className="mt-2 text-base text-brand-700">{produto.area}</p>
+                {produto.area && <p className="mt-2 text-base text-brand-700">{produto.area}</p>}
               </div>
             </div>
             <p className="max-w-[65ch] text-pretty text-lg leading-[1.65]">{produto.texto}</p>
