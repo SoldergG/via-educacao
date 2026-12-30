@@ -39,7 +39,7 @@ export type CartasEducativas = {
   pemImageSrc: string;
 };
 
-export type OutroServicoSlug = "livro" | "consultoria-aec" | "consultoria-contratacao";
+export type OutroServicoSlug = "livro" | "consultoria-aec";
 
 export type OutroServico = {
   slug: OutroServicoSlug;

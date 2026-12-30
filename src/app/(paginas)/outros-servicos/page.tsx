@@ -37,7 +37,7 @@ export default async function OutrosServicosPage() {
               )}
             </div>
             <div className="max-w-[65ch]">
-              {servico.texto && <p className="text-pretty text-lg leading-[1.65]">{servico.texto}</p>}
+              <p className="text-pretty text-lg leading-[1.65]">{servico.texto}</p>
               {servico.pontos.length > 0 && (
                 <ul className="mt-8 border-t border-border">
                   {servico.pontos.map((ponto) => (
@@ -50,6 +50,12 @@ export default async function OutrosServicosPage() {
             </div>
           </section>
         ))}
+        {/* Fixo no código: a base de dados só admite os dois serviços acima. */}
+        <section className="border-t border-border py-16 lg:py-24">
+          <h2 className="max-w-[32ch] text-balance text-[1.75rem] font-medium leading-[1.15] sm:text-[2rem]">
+            Consultoria no âmbito da contratação pública (entidades públicas e privadas)
+          </h2>
+        </section>
       </div>
     </>
   );
