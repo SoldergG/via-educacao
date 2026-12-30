@@ -1,5 +1,5 @@
 import type { Contacto as ContactoContent } from "@/lib/content/types";
-import { corpo, ligacao, pagina, titulo2 } from "@/components/site/estilos";
+import { ligacao, pagina, titulo2 } from "@/components/site/estilos";
 import { PedidoForm } from "./PedidoForm";
 
 export function Contacto({ content }: { content: ContactoContent }) {
@@ -8,28 +8,15 @@ export function Contacto({ content }: { content: ContactoContent }) {
       <div className={`${pagina} grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20`}>
         <div>
           <h2 className={titulo2}>Contactos</h2>
-          <p className={`${corpo} mt-5 max-w-[42ch]`}>
-            Autarquias, colégios e agrupamentos podem contactar-nos diretamente.
-          </p>
           <dl className="mt-10 space-y-6 text-base leading-relaxed">
             <div>
-              <dt className="text-ink-muted">Portugal</dt>
+              <dt className="text-ink-muted">Telefone</dt>
               <dd>
                 <a href={`tel:${content.telefone.replace(/\s/g, "")}`} className={ligacao}>
                   {content.telefone}
                 </a>
               </dd>
             </div>
-            {content.telefoneAngola && (
-              <div>
-                <dt className="text-ink-muted">Angola</dt>
-                <dd>
-                  <a href={`tel:${content.telefoneAngola.replace(/\s/g, "")}`} className={ligacao}>
-                    {content.telefoneAngola}
-                  </a>
-                </dd>
-              </div>
-            )}
             <div>
               <dt className="text-ink-muted">Email</dt>
               <dd>
