@@ -26,7 +26,7 @@ export async function updateSobreAction(
         texto_intro: String(formData.get("texto_intro") ?? ""),
         texto_missao: String(formData.get("texto_missao") ?? ""),
         pontos,
-        ano_fundacao: Number(formData.get("ano_fundacao")) || 1999,
+        ano_fundacao: Number(formData.get("ano_fundacao")) || 2008,
         image_alt: String(formData.get("image_alt") ?? ""),
         ...(imageUrl ? { image_path: imageUrl } : {}),
       })
