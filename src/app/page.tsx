@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content/queries";
 import { Site } from "@/components/site/Site";
 import { ScrollSuave } from "@/components/site/ScrollSuave";
@@ -12,6 +13,9 @@ import { Parcerias } from "@/components/landing/Parcerias";
 import { Contacto } from "@/components/landing/Contacto";
 
 export const revalidate = 60;
+
+// Explícito: na Vercel, o "./" do layout resolve a página inicial como "/index".
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const { hero, aviso, eeduca, sobre, parcerias, contacto } = await getSiteContent();
