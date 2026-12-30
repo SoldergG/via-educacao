@@ -6,7 +6,7 @@ import { pagina } from "@/components/site/estilos";
 
 export const metadata: Metadata = {
   title: "Outros Serviços — Via Educação",
-  description: "Edição \"A minha escola…\" e consultoria no âmbito das AEC.",
+  description: "Edição \"A minha escola…\" e consultoria no âmbito das AEC, CAF e AAAF e da contratação pública.",
 };
 
 export default async function OutrosServicosPage() {
@@ -37,7 +37,7 @@ export default async function OutrosServicosPage() {
               )}
             </div>
             <div className="max-w-[65ch]">
-              <p className="text-pretty text-lg leading-[1.65]">{servico.texto}</p>
+              {servico.texto && <p className="text-pretty text-lg leading-[1.65]">{servico.texto}</p>}
               {servico.pontos.length > 0 && (
                 <ul className="mt-8 border-t border-border">
                   {servico.pontos.map((ponto) => (

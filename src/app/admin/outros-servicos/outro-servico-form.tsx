@@ -11,6 +11,7 @@ const initialState: SectionFormState = {};
 const TABS: { slug: OutroServicoSlug; label: string }[] = [
   { slug: "livro", label: "Livro \"A minha escola…\"" },
   { slug: "consultoria-aec", label: "Consultoria AEC" },
+  { slug: "consultoria-contratacao", label: "Contratação pública" },
 ];
 
 const inputClass =
