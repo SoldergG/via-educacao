@@ -23,16 +23,18 @@ export function Sobre({ content }: { content: SobreContent }) {
             <p className={`${corpo} mt-4`}>{content.textoMissao}</p>
           </div>
         </div>
-        <ul className="mt-12 grid gap-x-8 border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-          {content.pontos.map((ponto) => (
-            <li
-              key={ponto}
-              className="text-pretty border-b border-border py-5 text-base font-medium leading-snug lg:border-b-0"
-            >
-              {ponto}
-            </li>
-          ))}
-        </ul>
+        {content.pontos.length > 0 && (
+          <ul className="mt-12 grid gap-x-8 border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+            {content.pontos.map((ponto) => (
+              <li
+                key={ponto}
+                className="text-pretty border-b border-border py-5 text-base font-medium leading-snug lg:border-b-0"
+              >
+                {ponto}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
