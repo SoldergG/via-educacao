@@ -257,6 +257,16 @@ export async function getNoticias(): Promise<NoticiaResumo[]> {
   }));
 }
 
+export async function getNoticiasParaSitemap(): Promise<{ slug: string; atualizadaEm: string }[]> {
+  const { data, error } = await supabasePublic
+    .from("viaeducacao_noticias")
+    .select("slug, updated_at")
+    .eq("publicado", true)
+    .order("data_noticia", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((row) => ({ slug: row.slug, atualizadaEm: row.updated_at }));
+}
+
 export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
   const { data: lido, error } = await supabasePublic
     .from("viaeducacao_noticias")

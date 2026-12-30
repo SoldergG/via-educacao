@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sora, Geist } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sora = Sora({
@@ -14,6 +15,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
   title: "Via Educação — Gestão Educativa para Autarquias e Colégios",
   description:
     "Portal e-educa e serviços de gestão educativa para autarquias e colégios em Portugal, desde 1999. Marca do grupo Espalha Ideias.",
