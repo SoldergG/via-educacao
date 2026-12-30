@@ -36,10 +36,7 @@ export function Footer({ facebookUrl }: { facebookUrl: string }) {
             <MosaicMark size={26} />
             <span className="text-[1.05rem] font-semibold">Via Educação</span>
           </span>
-          <p className="mt-5 max-w-[36ch] text-base leading-relaxed text-brand-200">
-            Consultoria e gestão educativa para autarquias e colégios em Portugal.
-          </p>
-          <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className={`${link} mt-4 inline-block py-1 text-base underline underline-offset-4`}>
+          <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className={`${link} mt-5 inline-block py-1 text-base underline underline-offset-4`}>
             Facebook
           </a>
         </div>
