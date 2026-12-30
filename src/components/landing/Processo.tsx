@@ -8,7 +8,7 @@ const PASSOS = [
   {
     titulo: "Diagnóstico",
     descricao:
-      "Ouvimos e analisamos o contexto educativo, os dados e as necessidades do território ou da instituição.",
+      "Ouvimos e analisamos o contexto, os dados e as necessidades do cliente.",
     quadrados: ["#c3e0d7"],
   },
   {
