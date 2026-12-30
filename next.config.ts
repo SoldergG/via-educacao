@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/e-educa/:path*", destination: "/", permanent: false },
+      { source: "/certificacoes", destination: "/", permanent: false },
       { source: "/admin/eeduca", destination: "/admin", permanent: false },
     ];
   },

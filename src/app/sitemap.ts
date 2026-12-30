@@ -9,7 +9,6 @@ const PAGINAS = [
   "",
   "/produtos",
   "/cartas-educativas",
-  "/certificacoes",
   "/formacao",
   "/outros-servicos",
   "/seminarios",

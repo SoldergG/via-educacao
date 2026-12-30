@@ -22,12 +22,6 @@ const SERVICOS = [
     href: "/outros-servicos",
   },
   {
-    titulo: "Certificações",
-    descricao:
-      "Entidade certificada, com acompanhamento em processos de certificação e garantia de qualidade dos serviços.",
-    href: "/certificacoes",
-  },
-  {
     titulo: "Seminários e eventos",
     descricao:
       "Organização de congressos, seminários e eventos que juntam a comunidade educativa em torno de temas atuais.",

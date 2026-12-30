@@ -19,7 +19,6 @@ const GRUPOS = [
       { label: "Sobre", href: "/#sobre" },
       { label: "Produtos", href: "/produtos" },
       { label: "Notícias", href: "/noticias" },
-      { label: "Certificações", href: "/certificacoes" },
       { label: "Recrutamento", href: "/recrutamento" },
       { label: "Contactos", href: "/#contactos" },
     ],

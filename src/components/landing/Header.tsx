@@ -16,7 +16,6 @@ const ANCHOR_LINKS = [
 
 const MAIS_LINKS = [
   { label: "Notícias", href: "/noticias" },
-  { label: "Certificações", href: "/certificacoes" },
   { label: "Formação", href: "/formacao" },
   { label: "Recrutamento", href: "/recrutamento" },
   { label: "Seminários e eventos", href: "/seminarios" },
